@@ -22,8 +22,7 @@ jobs:
           find . -maxdepth 3 -iname '*.zip' -exec unzip -o {} -d src \;
           INDEX=$(find src -iname index.html | head -n 1)
           if [ -z "$INDEX" ]; then
-            echo "index.html not found. Upload the game zip to the repository."
-            ls -R . | head -n 50
+            echo "index.html not found"
             exit 1
           fi
           cp -r "$(dirname "$INDEX")"/. www/
@@ -37,15 +36,11 @@ jobs:
           sed -i 's|<activity|<activity android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
       - name: App icon
         run: |
-          if [ -f icon.png ]; then
-            mkdir -p assets
-            cp icon.png assets/logo.png
-            npm install -D @capacitor/assets@3
-            npx capacitor-assets generate --android --iconBackgroundColor '#070918' --iconBackgroundColorDark '#070918' --splashBackgroundColor '#070918' --splashBackgroundColorDark '#070918'
-          else
-            echo "::error::icon.png not found in repository"
-            exit 1
-          fi       - name: Build APK
+          mkdir -p assets
+          cp icon.png assets/logo.png
+          npm install -D @capacitor/assets@3
+          npx capacitor-assets generate --android --iconBackgroundColor '#070918' --iconBackgroundColorDark '#070918' --splashBackgroundColor '#070918' --splashBackgroundColorDark '#070918'
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
