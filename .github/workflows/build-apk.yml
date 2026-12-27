@@ -35,7 +35,17 @@ jobs:
           npx cap add android
           sed -i 's|<application|<uses-permission android:name="android.permission.VIBRATE" />\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i 's|<activity|<activity android:screenOrientation="portrait"|' android/app/src/main/AndroidManifest.xml
-      - name: Build APK
+      - name: App icon
+        run: |
+          if [ -f icon.png ]; then
+            mkdir -p assets
+            cp icon.png assets/logo.png
+            npm install -D @capacitor/assets@3
+            npx capacitor-assets generate --android --iconBackgroundColor '#070918' --iconBackgroundColorDark '#070918' --splashBackgroundColor '#070918' --splashBackgroundColorDark '#070918'
+          else
+            echo "::error::icon.png not found in repository"
+            exit 1
+          fi
         run: |
           cd android
           chmod +x gradlew
