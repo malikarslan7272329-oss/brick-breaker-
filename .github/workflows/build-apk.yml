@@ -16,7 +16,17 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Unzip game
-        run: unzip -o Noor_Brick_Breaker_3D.zip -d www
+        run: |
+          mkdir -p src www
+          cp *.html src/ 2>/dev/null || true
+          find . -maxdepth 3 -iname '*.zip' -exec unzip -o {} -d src \;
+          INDEX=$(find src -iname index.html | head -n 1)
+          if [ -z "$INDEX" ]; then
+            echo "index.html not found. Upload the game zip to the repository."
+            ls -R . | head -n 50
+            exit 1
+          fi
+          cp -r "$(dirname "$INDEX")"/. www/
       - name: Create Android project
         run: |
           npm init -y
