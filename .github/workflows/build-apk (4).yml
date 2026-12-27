@@ -45,7 +45,7 @@ jobs:
           else
             echo "::error::icon.png not found in repository"
             exit 1
-          fi
+          fi       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
